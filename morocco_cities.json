@@ -1,0 +1,36 @@
+[
+  { "id": 1, "name": "Fès", "lat": 34.0333, "lon": -5.0000 },
+  { "id": 2, "name": "Casablanca", "lat": 33.5731, "lon": -7.5898 },
+  { "id": 3, "name": "Rabat", "lat": 34.0209, "lon": -6.8416 },
+  { "id": 4, "name": "Marrakech", "lat": 31.6295, "lon": -7.9811 },
+  { "id": 5, "name": "Tanger", "lat": 35.7595, "lon": -5.8340 },
+  { "id": 6, "name": "Agadir", "lat": 30.4278, "lon": -9.5981 },
+  { "id": 7, "name": "Oujda", "lat": 34.6814, "lon": -1.9086 },
+  { "id": 8, "name": "Tétouan", "lat": 35.5889, "lon": -5.3626 },
+  { "id": 9, "name": "Meknès", "lat": 33.8730, "lon": -5.5407 },
+  { "id": 10, "name": "Safi", "lat": 32.2994, "lon": -9.2372 },
+
+  { "id": 11, "name": "El Jadida", "lat": 33.2316, "lon": -8.5007 },
+  { "id": 12, "name": "Khouribga", "lat": 32.8860, "lon": -6.9209 },
+  { "id": 13, "name": "Béni Mellal", "lat": 32.3373, "lon": -6.3498 },
+  { "id": 14, "name": "Nador", "lat": 35.1681, "lon": -2.9335 },
+  { "id": 15, "name": "Al Hoceima", "lat": 35.2516, "lon": -3.9372 },
+
+  { "id": 16, "name": "Laâyoune", "lat": 27.1536, "lon": -13.2033 },
+  { "id": 17, "name": "Dakhla", "lat": 23.6848, "lon": -15.9570 },
+  { "id": 18, "name": "Errachidia", "lat": 31.9314, "lon": -4.4266 },
+  { "id": 19, "name": "Taza", "lat": 34.2133, "lon": -4.0103 },
+  { "id": 20, "name": "Taroudant", "lat": 30.4727, "lon": -8.8749 },
+
+  { "id": 21, "name": "Ouarzazate", "lat": 30.9335, "lon": -6.9370 },
+  { "id": 22, "name": "Guelmim", "lat": 28.9867, "lon": -10.0574 },
+  { "id": 23, "name": "Settat", "lat": 33.0010, "lon": -7.6166 },
+  { "id": 24, "name": "Berrechid", "lat": 33.2600, "lon": -7.5875 },
+  { "id": 25, "name": "Kénitra", "lat": 34.2610, "lon": -6.5802 },
+
+  { "id": 26, "name": "Taourirt", "lat": 34.4083, "lon": -2.8973 },
+  { "id": 27, "name": "Sidi Slimane", "lat": 34.2647, "lon": -5.9250 },
+  { "id": 28, "name": "Sidi Kacem", "lat": 34.2217, "lon": -5.7078 },
+  { "id": 29, "name": "Chefchaouen", "lat": 35.1688, "lon": -5.2636 },
+  { "id": 30, "name": "Azrou", "lat": 33.4344, "lon": -5.2213 }
+]

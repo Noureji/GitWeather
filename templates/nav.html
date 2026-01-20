@@ -1,0 +1,47 @@
+{% load static %}
+
+<div class="container d-flex align-items-center justify-content-between">
+
+  <a href="{% url 'index' %}" class="logo">
+    <img src="{% static 'assets/img/logo.jpg' %}" alt="GitWeather" class="img-fluid">
+  </a>
+
+  <nav id="navbar" class="navbar">
+    <ul>
+      <li>
+        <a class="nav-link scrollto active" href="{% url 'index' %}">Home</a>
+      </li>
+
+      <li>
+        <a class="nav-link scrollto" href="#about">Description</a>
+      </li>
+
+      <li>
+        <a class="nav-link scrollto" href="{% url 'dashboard' %}">Dashboard</a>
+      </li>
+
+      <!-- ACTION MENU -->
+      <li class="dropdown">
+        <a href="#">
+          <span>Account</span>
+          <i class="bi bi-chevron-down"></i>
+        </a>
+
+        <ul>
+          {% if user.is_authenticated %}
+            <li>
+              <a href="{% url 'logout' %}">Logout</a>
+            </li>
+          {% else %}
+            <li>
+              <a href="{% url 'login' %}">Login</a>
+            </li>
+          {% endif %}
+        </ul>
+      </li>
+
+    </ul>
+    <i class="bi bi-list mobile-nav-toggle"></i>
+  </nav>
+
+</div>

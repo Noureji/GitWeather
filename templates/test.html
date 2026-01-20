@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Carte interactive du Maroc</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <style>
+        #map {
+            height: 600px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <h2>Carte interactive du Maroc - Cliquez sur une ville</h2>
+    <div id="map"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script>
+        // 1️⃣ Initialisation de la carte centrée sur le Maroc
+        const map = L.map('map').setView([31.7917, -7.0926], 6); // centre approximatif du Maroc
+
+        // 2️⃣ Ajouter les tuiles OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // 3️⃣ Ajouter un événement clic sur la carte
+        map.on('click', function(e) {
+            const lat = e.latlng.lat;
+            const lon = e.latlng.lng;
+
+            // 4️⃣ Reverse Geocoding avec OpenStreetMap / Nominatim
+            const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=10&addressdetails=1`;
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    // Vérifier si une ville est trouvée
+                    let city = data.address.city || data.address.town || data.address.village || "Ville inconnue";
+                    let state = data.address.state || "";
+                    let country = data.address.country || "";
+
+                    alert(`Ville: ${city}\nRégion: ${state}\nPays: ${country}\nLatitude: ${lat.toFixed(4)}\nLongitude: ${lon.toFixed(4)}`);
+                })
+                .catch(error => {
+                    alert(`Erreur récupération ville\nLatitude: ${lat.toFixed(4)}\nLongitude: ${lon.toFixed(4)}`);
+                    console.error(error);
+                });
+        });
+    </script>
+</body>
+</html>

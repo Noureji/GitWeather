@@ -1,0 +1,129 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Météo</title>
+
+<!-- CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+  body { min-height: 100vh; }
+  .sidebar { min-height: 100vh; background: #343a40; color: #fff; }
+  .sidebar a { color: #fff; text-decoration: none; }
+  .sidebar a:hover { text-decoration: underline; }
+  .sidebar h4 { text-align: center; margin-bottom: 1rem; }
+</style>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+<div class="container-fluid">
+  <div class="row">
+
+    <!-- SIDEBAR -->
+    <nav class="col-lg-2 d-none d-lg-block sidebar p-3">
+      <h4>🌦️ MétéoApp</h4>
+      <ul class="nav flex-column gap-2">
+        <li class="nav-item"><a class="nav-link active " href="#">📊 Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">🏙️ Villes</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'map' %}">🗺️ Carte</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">⏳ Prévisions</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">⚙️ Profil</a></li>
+      </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="col-lg-10 col-md-12 px-4">
+
+      {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+      {% else %}
+
+      <!-- TOPBAR -->
+      <div class="d-flex justify-content-between align-items-center py-3 border-bottom mb-4">
+        <h3>🌍 Dashboard Météo - {{ city|default:"Fès" }}</h3>
+        <div>
+          <span class="badge bg-primary">{{ request.user.username }}</span>
+          <span class="badge bg-secondary">{{ request.user.email }}</span>
+        </div>
+      </div>
+
+      <!-- CURRENT WEATHER -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <div class="row text-center">
+            <div class="col-md-4">🌡️ Max : <strong>{{ today_weather.temp_max|default:"--" }}</strong> °C</div>
+            <div class="col-md-4">❄️ Min : <strong>{{ today_weather.temp_min|default:"--" }}</strong> °C</div>
+            <div class="col-md-4">🌬️ Vent : <strong>{{ today_weather.wind|default:"--" }}</strong> km/h</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WEEKLY CHART -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <h5 class="mb-3">📈 Prévisions sur 7 jours</h5>
+          <canvas id="weekChart"></canvas>
+        </div>
+      </div>
+
+      <!-- MAP -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body p-0">
+          <div id="map" style="height:400px;"></div>
+        </div>
+      </div>
+
+      {% endif %}
+
+    </main>
+  </div>
+</div>
+
+{% if not error %}
+<script>
+// Protection JS : données par défaut si vides
+const weekData = {{ week_weather|default:"[]"|safe }};
+const lat = {{ lat|default:"31.7917" }};
+const lon = {{ lon|default:"-7.0926" }};
+const tempMax = {{ today_weather.temp_max|default:"0" }};
+
+// Chart 7 jours
+if(weekData.length){
+  const ctx = document.getElementById("weekChart");
+  new Chart(ctx, {
+      type: "line",
+      data: {
+          labels: weekData.map(d => d.date),
+          datasets: [{
+              label: "Temp Max (°C)",
+              data: weekData.map(d => d.temp),
+              borderWidth: 2,
+              tension: 0.4
+          }]
+      },
+      options: {
+          responsive: true,
+          plugins: { legend: { display: false } }
+      }
+  });
+}
+
+// Carte Leaflet
+const map = L.map('map').setView([lat, lon], 10);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+L.marker([lat, lon]).addTo(map)
+    .bindPopup('{{ city|default:"Fès" }}: ' + tempMax + ' °C')
+    .openPopup();
+</script>
+{% endif %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

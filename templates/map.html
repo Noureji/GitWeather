@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Météo Maroc</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- TailwindCSS CDN pour design pro rapide -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+        #map { height: 60vh; }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+<!-- Navbar -->
+<header class="bg-blue-600 text-white p-4 flex justify-between items-center shadow-md">
+    <h1 class="text-xl font-bold">Dashboard Météo Maroc</h1>
+    <div>
+        <span class="mr-4">Bonjour, {{ request.user.username }}</span>
+        <a href="{% url 'logout' %}" class="bg-red-500 px-3 py-1 rounded hover:bg-red-600 transition">Se déconnecter</a>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="p-4 max-w-7xl mx-auto">
+    <!-- Carte -->
+    <section class="mb-8">
+        <h2 class="text-lg font-semibold mb-2">Carte des températures</h2>
+        <div id="map" class="rounded shadow"></div>
+    </section>
+
+    <!-- Infos météo du jour -->
+    <section>
+        <h2 class="text-lg font-semibold mb-4">Météo de la journée : {{ city }}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-white p-4 rounded shadow flex flex-col items-center">
+                <span class="text-gray-500">Température Max</span>
+                <span class="text-2xl font-bold">17°C</span>
+            </div>
+            <div class="bg-white p-4 rounded shadow flex flex-col items-center">
+                <span class="text-gray-500">Température Min</span>
+                <span class="text-2xl font-bold">16°C</span>
+            </div>
+            <div class="bg-white p-4 rounded shadow flex flex-col items-center">
+                <span class="text-gray-500">Vent</span>
+                <span class="text-2xl font-bold">12 km/h</span>
+            </div>
+            <div class="bg-white p-4 rounded shadow flex flex-col items-center">
+                <span class="text-gray-500">Conseil</span>
+                <span class="text-lg text-center">
+                    {% if today_weather.temp_max >= 40 %}
+                        🔥 Canicule
+                    {% elif today_weather.temp_max >= 30 %}
+                        ☀️ Forte chaleur
+                    {% elif today_weather.temp_max <= 5 %}
+                        ❄️ Très froid
+                    {% else %}
+                        🌤️ Agréable
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prévisions semaine -->
+    <section class="mt-8">
+        <h2 class="text-lg font-semibold mb-4">Prévisions 7 jours</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-4">
+            {% for day in week_weather %}
+            <div class="bg-white p-2 rounded shadow text-center">
+                <span class="block text-gray-500 text-sm">{{ day.date|date:"D" }}</span>
+                <span class="block font-bold text-xl">{{ day.temp }}°C</span>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+const map = L.map('map').setView([31.8, -7.1], 6);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+const cities = {{ cities|safe }}
+
+cities.forEach(city => {
+    const popup = `
+        <b>${city.name}</b><br>
+        🌡 ${city.temp} °C<br>
+        ☁ ${city.desc}<br>
+        <img src="https://openweathermap.org/img/wn/${city.icon}@2x.png">
+    `;
+
+    L.marker([city.lat, city.lon]).addTo(map).bindPopup(popup);
+});
+</script>
+
+</body>
+</html>
